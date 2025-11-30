@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXAMIPRO</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="screen-login" class="screen active login-screen">
+        <div class="blob blob-top-right"></div>
+        <div class="blob blob-bottom-left"></div>
+
+        <div class="login-box">
+            <div class="icon-frame" style="margin: 0 auto 20px auto;">
+                <span class="emoji-icon">🎟️</span>
+            </div>
+            <h2 style="color: #3b5998; margin-bottom: 5px;">Bienvenido</h2>
+            <p style="color: #666; margin-bottom: 20px;">Ingresa tu Licencia de Acceso</p>
+
+            <input type="text" id="input-license" class="login-input" placeholder="Ej: SALUD-2025-01">
+
+            <button class="btn-solucion" onclick="validarLicencia()" style="margin-top: 20px;">INGRESAR AL SIMULADOR</button>
+            <p id="error-msg" style="color: red; display: none; margin-top: 10px;">Licencia no válida</p>
+        </div>
+    </div>
+
+    <div id="screen-home" class="screen home-screen">
+        
+        <div class="blob blob-top-right"></div>
+        <div class="blob blob-bottom-right"></div>
+        <div class="blob blob-bottom-left"></div>
+
+        <div class="header-menu">
+            <h1 class="main-title">MENU PRINCIPAL</h1>
+            
+            <div class="area-selector-container">
+                <select id="selector-area" onchange="cambiarAreaGlobal(this.value)">
+                    <option value="SALUD">ÁREA: SALUD 🩺</option>
+                    <option value="SOCIALES">ÁREA: SOCIALES ⚖️</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="new-menu-grid">
+            <div class="menu-card" onclick="iniciarSimulador()">
+                <div class="icon-frame"><span class="emoji-icon">🧠</span></div>
+                <p class="menu-label">SIMULACRO</p>
+            </div>
+
+            <div class="menu-card" onclick="irA_Apuntes()">
+                <div id="notificacion-solucion" class="notification-badge">!</div>
+                
+                <div class="icon-frame"><span class="emoji-icon">📝</span></div>
+                <p class="menu-label">SOLUCIONARIO</p>
+            </div>
+
+            <div class="menu-card" onclick="verProgreso()">
+                <div class="icon-frame"><span class="emoji-icon">📊</span></div>
+                <p class="menu-label">PROGRESO</p>
+            </div>
+
+            <div class="menu-card" onclick="irA_Avisos()">
+                <div class="icon-frame"><span class="emoji-icon">🔔</span></div>
+                <p class="menu-label">AVISOS</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="screen-exam" class="screen">
+        <div class="top-bar">
+            <div class="timer" id="timer">60:00</div>
+            <button class="btn-terminar" onclick="terminarExamen()">🔒 TERMINAR</button>
+        </div>
+
+        <div class="tabs-container" id="tabs-container"></div>
+
+        <div class="question-area" id="question-area"></div>
+    </div>
+
+    <div id="screen-results" class="screen">
+        <div class="results-container">
+            <div class="results-header-fixed">
+                <h2>Resultados SIMULADOR</h2>
+                <h4 id="area-result-label" style="color:#777; margin-top:-10px; margin-bottom: 10px;"></h4>
+            </div>
+            
+            <div id="results-details" class="results-scroll-area"></div>
+            
+            <div class="results-footer-fixed">
+                <div class="score-final" id="final-score"></div>
+                
+                <button class="btn-solucion" onclick="irA_Apuntes()">📝 VER SOLUCIONES Y EXPLICACIONES</button>
+                
+                <button class="btn-terminar btn-volver" onclick="irAlMenu()">VOLVER AL INICIO</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="screen-progress" class="screen">
+        <div class="top-bar" style="justify-content: center; background: #3b5998; color: white;">
+            <h3 style="margin:0;">TU HISTORIAL</h3>
+        </div>
+        
+        <div class="results-container">
+            <div class="score-card" style="background: #e3f2fd; border-left: 5px solid #1976d2; text-align: center; flex-shrink: 0;">
+                <h3 style="margin:0; color: #1565c0;">PROMEDIO <span id="label-promedio-area"></span></h3>
+                <div id="promedio-general" style="font-size: 2.5rem; font-weight: 800; color: #1976d2;">0</div>
+                <small style="color: #555;">Puntos sobre 100</small>
+            </div>
+
+            <h3 style="margin-top: 20px; color: #444; text-align: left; flex-shrink: 0;">Exámenes Anteriores</h3>
+            
+            <div id="lista-historial"></div>
+
+            <button class="btn-terminar btn-volver" onclick="irAlMenu()">VOLVER AL INICIO</button>
+        </div>
+    </div>
+
+    <div id="screen-apuntes" class="screen">
+        <div class="top-bar" style="justify-content: center; background: #3b5998; color: white;">
+            <h3 style="margin:0;">SOLUCIONARIO</h3>
+        </div>
+
+        <div class="results-container">
+            <div id="contenedor-solucionario" class="results-scroll-area" style="text-align: left;">
+                </div>
+
+            <button class="btn-terminar btn-volver" onclick="irAlMenu()" style="margin-top: 20px;">VOLVER AL MENU</button>
+        </div>
+    </div>
+
+    <div id="screen-avisos" class="screen">
+        <div class="top-bar" style="justify-content: center; background: #3b5998; color: white;">
+            <h3 style="margin:0;">TABLERO DE AVISOS</h3>
+        </div>
+
+        <div class="results-container">
+            <div class="aviso-card card-warning">
+                <div class="aviso-header">
+                    <span style="font-size: 1.5rem;">⚠️</span>
+                    <h3>Advertencias</h3>
+                </div>
+                <ul class="aviso-list">
+                    <li>Si la página carga lento, refresca.</li>
+                    <li>No compartas tu usuario.</li>
+                </ul>
+            </div>
+
+            <div class="aviso-card card-info">
+                <div class="aviso-header">
+                    <span style="font-size: 1.5rem;">📌</span>
+                    <h3>Recordatorios</h3>
+                </div>
+                <ul class="aviso-list">
+                    <li>Revisa tu progreso cada semana.</li>
+                </ul>
+            </div>
+
+            <button class="btn-terminar btn-volver" onclick="irAlMenu()">VOLVER AL INICIO</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
